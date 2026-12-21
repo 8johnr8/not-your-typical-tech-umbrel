@@ -11,7 +11,7 @@ services:
 
   # Makes sure the default Books folder exists and is writable by BookOrbit (UID 1000).
   permissions:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     user: "0:0"
     restart: "no"
     command: chown 1000:1000 /books
@@ -19,7 +19,7 @@ services:
       - ${UMBREL_ROOT}/home/Books:/books
 
   app:
-    image: ghcr.io/bookorbit/bookorbit:3.12.0@sha256:c0f918854cfe3c19f2e7f0480e38ddadb0a577d182c902ecc7f0dffc0e634a92
+    image: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898
     restart: on-failure
     init: true
     stop_grace_period: 30s
